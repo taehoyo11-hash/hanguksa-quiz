@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>한국사 주제16~20 시험 대비 퀴즈</title>
+<meta name="claude:search" content="한국사 주제16~20(전후 복구, 이승만 정부·북한, 4·19 혁명, 5·16 군사 정변과 경제 개발, 유신 체제·7·4 남북 공동 성명·경제 성장) 암기용 빈칸 퀴즈 앱입니다. 카드 학습, 4지선다, 빈칸 쓰기, 테스트 모드가 있고 클래스카드 스타일입니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F2F5FB;--card:#FFFFFF;--ink:#172036;--muted:#6B7691;--line:#E1E7F3;
+  --accent:#2F6BFF;--accent-soft:#E6EDFF;--ok:#0EA678;--ok-soft:#DDF6EC;--bad:#EC4650;--bad-soft:#FDE6E7;--pill:#FFF3C4;--pill-ink:#7A5B00;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#0E1424;--card:#172036;--ink:#EAF0FF;--muted:#94A1C0;--line:#273252;--accent:#6B93FF;--accent-soft:#1F2D57;--ok:#33D1A0;--ok-soft:#12372E;--bad:#FF7078;--bad-soft:#3B1D24;--pill:#4A3E10;--pill-ink:#FFE08A}
+}
+:root[data-theme="dark"]{--bg:#0E1424;--card:#172036;--ink:#EAF0FF;--muted:#94A1C0;--line:#273252;--accent:#6B93FF;--accent-soft:#1F2D57;--ok:#33D1A0;--ok-soft:#12372E;--bad:#FF7078;--bad-soft:#3B1D24;--pill:#4A3E10;--pill-ink:#FFE08A}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+html,body{margin:0;min-height:100%}
+body{background:var(--bg);color:var(--ink);font-family:'Gothic A1',-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;line-height:1.5;word-break:keep-all}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+#app{max-width:520px;margin:0 auto;padding:18px 16px 40px;min-height:100vh}
+h1{font-size:26px;font-weight:800;margin:6px 0 2px;letter-spacing:-.02em}
+.sub{color:var(--muted);font-size:14px;margin:0 0 18px}
+.stats{display:flex;gap:10px;margin-bottom:14px}
+.stat{flex:1;background:var(--card);border-radius:16px;padding:12px 14px;border:1px solid var(--line)}
+.stat b{display:block;font-size:22px;font-weight:800}
+.stat span{font-size:12px;color:var(--muted)}
+.cta-row{display:flex;gap:10px;margin-bottom:22px}
+.btn{display:block;width:100%;padding:15px 16px;border-radius:14px;font-weight:800;font-size:16px;text-align:center}
+.btn.primary{background:var(--accent);color:#fff}
+.btn.ghost{background:var(--card);border:1.5px solid var(--line)}
+.btn.ok{background:var(--ok);color:#fff}
+.btn.bad{background:var(--bad-soft);color:var(--bad)}
+.btn:disabled{opacity:.4;cursor:default}
+.btn:focus-visible,.deck:focus-visible,.opt:focus-visible,.mode:focus-visible,.x:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.sec-title{font-size:13px;color:var(--muted);font-weight:600;margin:0 2px 8px}
+.deck{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:10px}
+.deck .row{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.deck .t{font-weight:800;font-size:16px}
+.deck .c{font-size:13px;color:var(--muted);white-space:nowrap}
+.bar{height:6px;border-radius:99px;background:var(--line);margin-top:10px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .3s}
+.bar.ok i{background:var(--ok)}
+.reset{margin:18px auto 0;display:block;color:var(--muted);font-size:13px;text-decoration:underline}
+/* sheet */
+.overlay{position:fixed;inset:0;background:rgba(10,15,30,.5);display:flex;align-items:flex-end;justify-content:center;z-index:10}
+.sheet{width:100%;max-width:520px;background:var(--card);border-radius:24px 24px 0 0;padding:20px 16px calc(20px + env(safe-area-inset-bottom,0px));animation:up .22s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.sheet h2{font-size:18px;margin:0 0 4px}
+.sheet p{margin:0 0 14px;color:var(--muted);font-size:13px}
+.mode{display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:13px 14px;border:1.5px solid var(--line);border-radius:14px;margin-bottom:8px;background:var(--bg)}
+.mode .ic{width:38px;height:38px;border-radius:11px;background:var(--accent-soft);display:grid;place-items:center;font-size:19px;flex:none}
+.mode b{display:block;font-size:15px}
+.mode small{color:var(--muted);font-size:12px}
+/* session */
+.top{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.x{width:36px;height:36px;border-radius:50%;background:var(--card);border:1px solid var(--line);font-size:18px;line-height:1;flex:none}
+.top .bar{flex:1;margin:0;height:8px}
+.top .n{font-size:13px;color:var(--muted);font-weight:600;min-width:46px;text-align:right}
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:26px 22px;min-height:230px;display:flex;flex-direction:column;justify-content:center;gap:18px;box-shadow:0 6px 24px rgba(30,50,110,.08)}
+.qcard.flip{cursor:pointer}
+.tag{font-size:12px;color:var(--muted);font-weight:600}
+.q{font-size:20px;font-weight:600;line-height:1.55}
+.blank{display:inline-block;min-width:96px;padding:6px 16px;border-radius:12px;background:var(--pill);color:var(--pill-ink);font-weight:800;text-align:center;vertical-align:middle}
+.blank.shown{background:var(--accent-soft);color:var(--accent)}
+.blank.ok{background:var(--ok-soft);color:var(--ok)}
+.blank.bad{background:var(--bad-soft);color:var(--bad)}
+.note{font-size:13px;color:var(--muted)}
+.hint{font-size:14px;color:var(--muted);letter-spacing:.12em}
+.opts{display:grid;gap:10px;margin-top:14px}
+.opt{display:flex;gap:12px;align-items:center;text-align:left;padding:14px 16px;border-radius:14px;background:var(--card);border:1.5px solid var(--line);font-weight:600;font-size:16px}
+.opt .k{width:24px;height:24px;border-radius:7px;background:var(--bg);font-size:12px;display:grid;place-items:center;color:var(--muted);flex:none}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt:disabled{cursor:default}
+.inp{width:100%;margin-top:14px;padding:15px 16px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:18px;font-weight:600}
+.inp:focus{outline:none;border-color:var(--accent)}
+.inp.ok{border-color:var(--ok)}.inp.bad{border-color:var(--bad)}
+.actions{display:flex;gap:10px;margin-top:14px}
+.link{display:block;margin:12px auto 0;color:var(--muted);font-size:14px;text-decoration:underline}
+.fb{margin-top:14px;border-radius:14px;padding:13px 15px;font-size:15px}
+.fb.ok{background:var(--ok-soft);color:var(--ok)}
+.fb.bad{background:var(--bad-soft);color:var(--bad)}
+.fb b{font-weight:800}
+.fb .ans{display:block;color:var(--ink);font-weight:800;margin-top:2px}
+/* result */
+.res{text-align:center;padding:10px 0 4px}
+.score{font-size:64px;font-weight:800;letter-spacing:-.03em;line-height:1.1}
+.score small{font-size:22px;color:var(--muted);font-weight:600}
+.rmsg{color:var(--muted);margin:4px 0 20px}
+.wlist{background:var(--card);border:1px solid var(--line);border-radius:16px;margin:0 0 18px;text-align:left;overflow:hidden}
+.wlist div{padding:12px 15px;border-bottom:1px solid var(--line);font-size:14px}
+.wlist div:last-child{border:0}
+.wlist b{color:var(--accent)}
+.stack{display:grid;gap:10px}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:99px;font-size:14px;font-weight:600;z-index:20}
+@media (prefers-reduced-motion:reduce){.sheet{animation:none}.bar i{transition:none}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+/* ---------- 데이터: [질문, 정답, 메모(선택), 허용 답안(선택, | 로 구분)] ---------- */
+const DATA=[
+{g:17,t:"① 연도 총정리",items:[["제2대 국회 의원 선거", "1950년", "", "1950"], ["국민 방위군 사건 + 거창 민간인 학살 사건 폭로", "1951년", "", "1951"], ["발췌 개헌", "1952년", "", "1952"], ["사사오입 개헌", "1954년", "", "1954"], ["제3대 대통령 선거", "1956년", "", "1956"], ["진보당 결성", "1956년", "", "1956"], ["학도 호국단 조직", "1949년", "", "1949"], ["진보당 사건", "1958년", "", "1958"], ["옌안파의 북한 귀국", "1949년", "", "1949"], ["8월 종파 사건", "1956년", "", "1956"], ["천리마 운동 시작", "1956년", "", "1956"], ["제1회 아시아·아프리카 회의(반둥 회의)", "1955년", "", "1955"]]},
+{g:17,t:"② 연도 → 사건",items:[["1950년에 실시된 선거", "제2대 국회 의원 선거", "", "2대 국회 의원 선거|제2대 국회의원 선거|제2대 국회 의원선거"], ["1951년에 폭로된 사건: 국민 방위군 사건과 ___", "거창 민간인 학살 사건", "", "거창 사건|거창사건|거창 양민 학살 사건"], ["1951년에 폭로된 사건: 거창 민간인 학살 사건과 ___", "국민 방위군 사건", "", "국민방위군 사건|국민 방위군사건"], ["1952년의 개헌", "발췌 개헌", "", "발췌개헌"], ["1954년의 개헌", "사사오입 개헌", "", "사사오입개헌"], ["1956년에 치러진 대통령 선거", "제3대 대통령 선거", "", "3대 대통령 선거|제3대 대통령선거"], ["1958년에 진보당이 해산된 사건", "진보당 사건", "", "진보당사건"], ["1955년에 열린 제1회 아시아·아프리카 회의의 다른 이름", "반둥 회의", "", "반둥회의"]]},
+{g:17,t:"③ 정당 비교",items:[["자유당이 절충한 제도: 내각 책임제와 ___", "직선제", "", "대통령 직선제"], ["내각 책임제와 직선제를 내세운 정당", "자유당", "", ""], ["민주당이 내세운 것: 내각 책임제와 ___", "반공주의", "", ""], ["내각 책임제와 반공주의를 내세운 정당", "민주당", "", ""], ["진보당이 내세운 것: ___와 평화 통일", "민주 정치", "", "민주정치"], ["민주 정치와 평화 통일을 내세운 정당", "진보당", "", ""]]},
+{g:17,t:"④ 반공주의와 사회 통제",items:[["국민들이 가입해 회비와 기부금을 내며 활동한 단체", "국민회", "", ""], ["학생들이 편성되어 군사 훈련을 받은 단체", "학도 호국단", "", "학도호국단"], ["혁신 세력의 정치 활동을 막기 위해 개정한 법", "국가 보안법", "", "국가보안법"], ["진보당을 해산하고 조봉암을 사형시킨 1958년의 사건", "진보당 사건", "", "진보당사건"]]},
+{g:17,t:"⑤ 북한의 숙청과 우상화",items:[["6·25 전쟁 당시 김일성이 숙청한 옌안파 인물", "김무정", "", ""], ["6·25 전쟁 당시 김일성이 숙청한 소련파 인물", "허가이", "", ""],
+["김일성이 6·25 전쟁 패배의 책임을 물어 제거한 인물", "박헌영", "", ""],
+["김일성이 박헌영과 함께 제거한 세력", "남로당", "", "남로당 세력"],
+["김일성이 박헌영과 남로당 세력을 제거하며 물은 책임", "전쟁 패배", "", "패배|전쟁 패배의 책임|전쟁패배"], ["조선 독립 동맹 출신으로 1949년 북한에 귀국한 정치 집단", "옌안파", "", "연안파"], ["옌안파가 속했던 단체", "조선 독립 동맹", "", "조선독립동맹"], ["소련계 한국인으로 초창기 북한 정부에 참여한 정치 집단", "소련파", "", ""], ["김일성은 중공업, 옌안파는 ___을 우선해야 한다고 주장", "경공업", "", "경공업 우선"], ["옌안파는 경공업, 김일성은 ___을 우선했다", "중공업", "", "중공업 우선"], ["옌안파가 정책 결정의 ___을 강조하며 김일성의 권력 독점을 비판", "민주성", "", ""], ["옌안파가 김일성의 ___ 독점을 비판", "권력", "", "권력 독점"], ["김일성이 비판 세력을 대대적으로 숙청한 사건", "8월 종파 사건", "", "8월종파사건|팔월 종파 사건"], ["천리마 운동 구호: '하나는 전체를 위하여, 전체는 ___'", "하나를 위하여", "", "하나를 위하여."], ["천리마 운동 구호: '하나는 ___, 전체는 하나를 위하여'", "전체를 위하여", "", ""], ["김일성 개인숭배와 반대파 숙청에 이용된 사상", "주체사상", "", "주체 사상"], ["남한의 우상화 사례: 대통령 ___", "생일 기념식", "", "생일기념식|생일 기념"], ["북한의 우상화 사례: 김일성의 ___를 외우게 함", "항일 무장 투쟁사", "", "항일무장투쟁사|항일 무장 투쟁"]]},
+{g:16,t:"① 한국의 전후 복구",items:[
+["6·25 전쟁 후 한국의 경제 재건에 가장 큰 도움을 준 나라","미국"],
+["미국이 한국을 지원한 이유: ___ 체제의 번영을 보여 주기 위해","자본주의"],
+["정부가 6·25 전쟁으로 파괴된 ___을 보수해 생산 활동이 가능하게 함","산업 시설"],
+["미국으로부터 식량·의복·의약품 등 생필품과 소비재 원료로 도입된 물자","원조 물자","","원조물자|원조"],
+["원조 물자인 면직물, 설탕, ___ 등을 가공해 판매하는 산업이 발달","밀가루"],
+["원조 물자를 가공해 판매하는 소비재 산업","삼백 산업","","삼백산업"],
+["원조 물자를 배분하는 과정에서 발생한 정치권과 기업의 부정한 결탁","정경 유착","","정경유착"],
+["미국의 값싼 농산물 때문에 국내 농산물 가격은 어떻게 되었나","하락","","떨어짐|떨어졌다|떨어져|하락했다"],
+["한국 정부가 원조 물자를 판 대금의 상당 부분을 충당한 곳","국방비"],
+["원조 물자 대금을 국방비로 충당해 부족했던 것","산업 시설 투자 자금","","투자 자금|투자자금|산업 시설에 투자할 자금"],
+["1950년대 말 미국이 정책을 수정한 방식","무상 원조 축소","","무상 원조를 줄이는 방식|무상 원조 감소|무상 원조를 줄임|무상 원조 감축"],
+["원조가 줄어들자 많은 기업이 파산하고 ___이 상승","실업률"],
+["자립 경제 건설을 위해 정부가 수립한 것","경제 개발 계획","","경제개발계획"]
+]},
+{g:16,t:"② 북한의 전후 복구",items:[
+["북한이 전후 복구를 위해 원조를 받은 나라들","사회주의 국가","","사회주의 국가들|사회주의국가"],
+["북한이 1954년부터 실시한 계획","3개년 계획","","3개년계획|삼개년 계획|3개년"],
+["3개년 계획으로 북한이 회복한 것","전쟁 이전의 경제 수준","","경제 수준|전쟁 이전 경제 수준"],
+["이 시기 본격화된 북한의 농업 정책","농업 협동화","","농업 협동화 정책|농업협동화"],
+["농업 협동화로 모든 토지의 소유가 된 곳","농업 협동조합","","협동조합|농업협동조합"],
+["북한이 농업과 상공업에서 수립한 경제 체제","사회주의 경제 체제","","사회주의 경제"],
+["원조 물자의 대부분이 투자된 북한의 산업","군수 산업과 중화학 공업","","군수 산업|중화학 공업|군수 산업, 중화학 공업|군수 산업 중화학 공업|군수산업"],
+["1946년 북한이 구호 '토지는 ___의 것'을 내걸고 한 것","농민"],
+["1946년 북한이 단행한 개혁","토지 개혁","","토지개혁"],
+["1950년대 말 모든 농민이 되었던 것","협동조합원","","농업 협동조합원"],
+["농민들의 불만을 높인 농업 ___ 징수","현물세"],
+["북한은 경제 성장 속도는 빨랐지만 주민들의 ___은 나아지지 않음","생활 수준","","생활수준"]
+]},
+{g:16,t:"③ 사회가 변화하다",items:[
+["광복 이후 해외에서 돌아온 동포","귀환 동포","","귀환동포"],
+["38도선 이북에서 이남으로 내려온 사람들","월남민"],
+["도시에 정착한 귀환 동포의 규모","200만 명","","200만|200만명"],
+["귀환 동포의 도시 집중으로 심각해진 문제: 주택, 식량, ___","식수","","식수 문제"],
+["월남민이 서울 남산 기슭에 이룬 마을","해방촌"],
+["도시로 몰려든 사람들이 산비탈에 짓고 산 집","판잣집"],
+["도시로 몰려든 사람들이 하던 일: ___으로 생계 유지","날품팔이"],
+["광복과 전쟁으로 대가족에서 변화하기 시작한 가족 제도","소가족 제도","","소가족|소가족 중심"],
+["전쟁으로 남편을 잃은 여성이 늘며 증가한 것","사회·경제 활동 참여","","여성의 사회·경제 활동 참여|사회 경제 활동|여성의 사회 경제 활동 참여"],
+["여성이 가장 역할을 하면서 변화하기 시작한 제도","가부장제","","가부장제도"],
+["부모를 잃은 아이들이 생활한 곳","고아원"]
+]},
+{g:16,t:"④ 역사 읽기: 여성, 전쟁을 넘어 일어서다",items:[
+["6·25 전쟁이 끝났을 때 남편을 잃은 여성의 수","약 30만 명","","30만 명|30만|약 30만"],
+["전쟁으로 남편을 잃은 여성을 부르던 말","미망인"],
+["미망인의 뜻: '남편을 따라 아직 ___ 못한 여자'","죽지","","죽지 못한"],
+["남편을 잃은 여성들이 먹고살기 위해 한 일: 노점상 혹은 ___","행상"],
+["자녀의 교육과 직장을 위해 시부모로부터 독립하는 것","분가"],
+["홀로된 여성이 집안의 중요한 일을 결정하는 역할","가장"],
+["전쟁을 극복하는 과정에서 여성이 가족과 사회에서 갖게 된 것","발언권"]
+]},
+{g:16,t:"⑤ 교육에 대한 열망 · 1950년대 입시",items:[
+["6·25 전쟁 중 정비한 학제: 초등 6년, 중학교 3년, 고등학교 ___","3년","","3"],
+["교사를 양성하기 위해 설립한 학교","사범 학교","","사범학교"],
+["학교에 다닐 여력이 없는 청소년을 위해 야간제 중학교와 함께 설립한 학교","공민학교"],
+["배움의 기회를 놓친 청소년·성인을 위한 공민학교의 과정","3년","","3"],
+["공민학교가 설치되기 시작한 해","1946년","","1946"],
+["교육받은 사람들이 늘어 이후 민주화와 경제 성장의 원동력이 된 세대","한글세대","","한글 세대"],
+["초등학교 수는 늘었으나 증가세가 미치지 못한 학교","중고등학교","","중고등학교 수"],
+["입시 경쟁이 과열된 이유: ___로의 진학이 대학과 취업에 유리","일류 중고등학교","","일류 중고등학교로"],
+["광복 이후 학교 건물이 부족해 공부하던 곳","천막"],
+["초등학교 한 학급당 학생 수 (보통)","70~80명","","70-80명|70~80|70-80"],
+["제헌 헌법 제31조: 초등 교육은 ___ 교육으로 한다","무상·의무","","무상 의무|무상의무|무상 의무 교육"],
+["초등학교 운영비의 70%를 채운 학부모 회비","사친회비"],
+["1950년대 후반 초등학교 취학률은 100%에 가까웠지만 중학교 수는 턱없이 적어 시달린 것","입시 지옥","","입시지옥"],
+["정부가 중학교 입시를 일시적으로 전환하려 했던 방식","국가 고시","","국가고시"],
+["중학교 입시에서 발생한 문제: 부정 입학과 입시 ___","과열"],
+["1950년대 대학 입시는 대학별로 실시한 ___ 고사 방식","단독","","단독 고사"],
+["1958년 문교부가 도입한 제도","내신 제도","","내신|내신제도"],
+["내신에 의한 ___ 전형을 문교부가 권장","무시험","","무시험 전형"]
+]},
+{g:18,t:"① 날짜·연도 총정리",items:[["2·28 민주 운동이 일어난 해", "1960년", "", "1960"], ["부정선거가 치러진 선거 예정일", "3월 15일", "", "3.15|3·15|1960.3.15|1960년 3월 15일|3월15일"], ["김주열의 시신이 마산 앞바다에서 발견된 날", "4월 11일", "", "4.11|4·11|1960.4.11|1960년 4월 11일|4월11일"], ["고려대 학생들이 정치 깡패의 습격을 받은 날", "4월 18일", "", "4.18|4·18|1960.4.18|1960년 4월 18일|4월18일"], ["서울의 학생·시민 수십만 명이 경무대로 향한 시위", "4월 19일", "", "4.19|4·19|1960.4.19|1960년 4월 19일|4월19일"], ["대학 교수들이 시국 선언문을 발표하며 시위한 날", "4월 25일", "", "4.25|4·25|1960.4.25|1960년 4월 25일|4월25일"], ["이승만이 대통령에서 사퇴한 날", "4월 26일", "", "4.26|4·26|1960.4.26|1960년 4월 26일|4월26일"]]},
+{g:18,t:"② 2·28 민주 운동과 3·15 부정선거",items:[["2·28 민주 운동의 계기: 학생들을 일요일에 강제로 ___시킴", "등교", "", "강제 등교|등교시킴"], ["2·28 민주 운동 때 경북도청으로 향한 학생들", "대구의 고등학생", "", "대구 고등학생|대구의 고등학생들|대구"], ["1960년 3월 15일 선거에서 자유당이 부통령에 당선시키려 한 인물", "이기붕", "", ""], ["3·15 부정선거를 폭로한 정당", "민주당", "", ""], ["민주당과 학생들의 주장: ___ 실시, 학원 자유 보장", "공명선거", "", "공명 선거"], ["민주당과 학생들의 주장: 공명선거 실시, ___ 보장", "학원 자유", "", "학원의 자유|학원자유"], ["1960년 3월 15일에 있었던 부정선거", "3·15 부정선거", "", "3.15 부정선거|3·15부정선거"]]},
+{g:18,t:"③ 4·19 혁명의 전개",items:[["3·15 부정선거 시위에 참여했다가 사망한 학생", "김주열", "", ""], ["김주열의 시신이 발견된 장소", "마산 앞바다", "", "마산앞바다"], ["김주열이 사망한 이유", "경찰의 최루탄", "", "최루탄|최루탄 피격"], ["4월 18일 고려대 학생들을 습격한 세력", "정치 깡패", "", "정치깡패"], ["서울의 중고등학생·대학생·시민 수십만 명이 가담한 시위", "4·19 혁명", "", "4.19 혁명|4·19|4.19|4·19 시위"], ["4·19 시위대가 향한, 대통령이 있는 곳", "경무대", "", ""], ["4·19 때 경찰은 시위대에게 ___했다", "사격", "", "발포|총격"], ["4·19 때 정부가 선포한 것", "비상계엄", "", "비상 계엄"], ["4월 25일 시위에 참여한 이들", "대학 교수", "", "교수|대학 교수들|교수들"], ["교수들이 발표한 선언문", "시국 선언문", "", "시국선언문"], ["계엄군은 무력을 ___하고 중립을 지킴", "자제", "", ""], ["미국이 요구한 것", "이승만 사퇴", "", "이승만의 사퇴|사퇴"]]},
+{g:18,t:"④ 4·19 이후의 변화와 장면 내각",items:[["4·19 혁명 이후 대통령 중심제가 폐지되고 개정된 정부 형태", "내각 책임제", "", "내각책임제"], ["4·19 이후 개정된 입법부 구성 (2개의 원)", "양원제", "", ""], ["양원제란 입법부가 몇 개의 원으로 구성되는 것", "2개", "", "2|두 개|두개|2개의 원"], ["양원제의 상원", "참의원", "", ""], ["양원제의 하원", "민의원", "", ""], ["4·19 이후 부활한 제도: 지방 자치 단체장 ___", "직선제", "", "직선제 부활"], ["장면 내각이 내세운 것", "경제 제일주의", "", "경제제일주의"], ["경제 제일주의: ___ 수립", "경제 개발 계획", "", "경제개발계획"], ["경제 제일주의: 국토 건설 사업 ___", "추진", "", ""], ["경제 제일주의: 경제 개발 계획 수립, ___ 추진", "국토 건설 사업", "", "국토 건설|국토건설사업"], ["교사들이 만든 단체", "교원 노동조합", "", "교원노동조합|교원 노조"], ["교원 노동조합이 하려 한 것", "학원 자유화", "", "학원 민주화"], ["노동자들이 만든 단체", "노동조합", "", "노조"], ["노동조합이 하려 한 것: 경제·사회적 ___ 향상", "지위", "", "지위 향상|경제 사회적 지위"]]},
+{g:18,t:"⑤ 교과서 자료 (간단히)",items:[["4·19 이후 통일 운동 구호: '이남 전기, 이북 ___'", "쌀", "", ""], ["통일 운동 세력이 말한 분단 문제: 경공업 지대인 남한과 ___ 지대인 북한이 분리", "중공업", "", "중공업 지대"], ["오스트리아처럼 국제 사회의 보장을 받자는 통일 방안", "영세 중립화", "", "영세중립화|영세 중립화 방안"], ["대학생들이 자주적 통일 운동을 위해 제안한 것", "남북 학생 회담", "", "남북학생회담|남북 학생회담"], ["통일 운동이 중단된 계기", "5·16 군사 정변", "", "5.16 군사 정변|5·16|5.16|5·16 군사정변"], ["마산에서 3·15 시위 중 경찰의 발포로 사망한 구두닦이 청년", "오성원", "", ""], ["4월 19일에 마지막 편지를 쓴 한성 여자 중학교 2학년", "진영숙", "", ""], ["4월 19일 시위대에게 환호를 보내다 경찰 총에 숨진 수송 초등학교 6학년", "전한승", "", ""], ["4월 25일 마산에서 '죽은 학생 책임지고 리 대통령 물러가라' 시위를 한 이들", "할머니", "", "할머니들|할머니 300명"]]},
+{g:19,t:"① 연도 총정리",items:[["5·16 군사 정변", "1961년", "", "1961"], ["김종필 중앙정보부장과 일본 외무대신 오히라의 두 차례 단독 회담", "1962년", "", "1962"], ["박정희가 대통령 선거에 출마해 당선된 해", "1963년", "", "1963"], ["박정희 정부가 일본의 사과·배상 없이 국교를 정상화하려 한다는 사실이 밝혀진 해", "1964년", "", "1964"], ["6·3 시위", "1964년", "", "1964"], ["제1차 인민 혁명당 사건", "1964년 8월", "", "1964.8|1964년8월|1964 8월"], ["한일 협정 체결", "1965년", "", "1965"], ["처음 베트남에 비전투 요원이 파병된 해", "1964년", "", "1964"], ["제1차 경제 개발 5개년 계획 기간", "1962~1966", "", "1962-1966|1962~66|1962년~1966년"], ["제2차 경제 개발 5개년 계획 기간", "1967~1971", "", "1967-1971|1967~71|1967년~1971년"], ["박정희가 다시 대통령에 당선된 해", "1967년", "", "1967"], ["북한이 대남 공세를 강화하며 청와대를 습격한 해", "1968년", "", "1968"], ["3선 개헌", "1969년", "", "1969"]]},
+{g:19,t:"② 5·16 군사 정변과 박정희 정부",items:[["박정희와 군인들이 구성한 기구", "국가 재건 최고 회의", "", "국가재건최고회의"], ["박정희가 얻은 지위", "국가 재건 최고 회의 의장", "", "국가재건최고회의 의장|국가 재건 최고 회의의장"], ["박정희가 만든 정보 기구", "중앙정보부", "", "중정"], ["박정희가 서두른 것", "일본과의 국교 재개", "", "국교 재개|일본과의 국교 정상화|일본과 국교 재개|국교 정상화"], ["동아시아에서 북한·소련·중국에 대항하려는 미국의 3국 연합", "한국·일본·미국", "", "한국 일본 미국|한미일|한·미·일|미국 일본 한국|한국, 일본, 미국|한미일 3국"], ["군사 정부가 개헌한 정부 형태: 대통령 중심제와 ___", "국회 단원제", "", "단원제"], ["군사 정부가 개헌한 정부 형태: 국회 단원제와 ___", "대통령 중심제", "", "대통령중심제"], ["박정희가 국민에게 정권을 ___하겠다는 약속을 어김", "이양", "", ""], ["박정희가 약속을 어기고 비밀리에 만든 정당", "민주 공화당", "", "민주공화당|공화당"]]},
+{g:19,t:"③ 한일 협정과 6·3 시위",items:[["1962년 일본 외무대신 오히라와 두 차례 단독 회담한 중앙정보부장", "김종필", "", ""], ["1962년 중앙정보부장 김종필과 두 차례 단독 회담한 일본 외무대신", "오히라", "", "오히라 마사요시"], ["정부가 일본의 사과와 ___ 없이 국교를 정상화하려 함", "배상", "", ""], ["일본 정부의 ___와 배상 없이 국교를 정상화하려 함", "사과", "", ""], ["한일 국교 정상화 반대로 일어난 시위", "6·3 시위", "", "6.3 시위|63시위|6·3|6.3"], ["6·3 시위에 정부가 내린 조치: ___과 계엄령", "휴교령", "", ""], ["6·3 시위에 정부가 내린 조치: 휴교령과 ___", "계엄령", "", ""], ["정부가 시위 탄압을 위해 조작한 사건", "제1차 인민 혁명당 사건", "", "1차 인민 혁명당 사건|제1차 인혁당 사건|1차 인혁당 사건|인혁당 사건|인민 혁명당 사건"], ["1965년 체결된 협정", "한일 협정", "", "한일협정|한일 기본 조약"], ["여당이 단독으로 통과시킨 것", "한일 협정 비준 동의안", "", "비준 동의안|한일협정 비준 동의안"]]},
+{g:19,t:"④ 베트남 파병",items:[["베트남 파병의 대가로 미국이 약속한 것: 군사 원조와 ___ 제공", "차관", "", ""], ["베트남 파병의 대가로 미국이 약속한 것: ___와 차관 제공", "군사 원조", "", "군사원조"], ["국군이 베트남에 파병된 총 기간", "8년 6개월", "", "8년6개월"], ["8년 6개월 동안 베트남에 파병된 국군 수", "32만 명", "", "32만|32만명"], ["한국계 베트남인", "라이따이한", "", ""]]},
+{g:19,t:"⑤ 경제 개발 5개년 계획",items:[["제1차 경제 개발 5개년 계획의 연평균 성장률", "7.9%", "", "7.9|7.9퍼센트"], ["제2차 경제 개발 5개년 계획의 연평균 성장률", "9.6%", "", "9.6|9.6퍼센트"], ["경공업: ___, 봉제, 신발", "섬유", "", ""], ["경공업: 섬유, ___, 신발", "봉제", "", ""], ["경공업: 섬유, 봉제, ___", "신발", "", ""], ["기간 산업: 화학 비료, 시멘트, ___", "정유", "", ""], ["정부가 기업을 위해 덜어준 부담", "세금", "", "세금 부담"], ["정부가 기업을 위해 건설한 고속 도로", "경부 고속 도로", "", "경부고속도로|경부 고속도로"], ["노동 집약적 수출 산업이 토대를 둔 것", "저임금", "", ""], ["무역 수지 악화 이유: 원자재와 ___를 수입해 가공 수출하는 구조", "중간재", "", ""], ["부족한 자본 때문에 들여온 것", "차관", "", ""], ["차관 도입이 외채 증가로 이어지며 심화된 것", "의존도", "", "외국에 대한 의존도|경제 의존도"], ["제1·2차 경제 개발 계획 성과와 관련해 제정된 기념일", "수출의 날", "", "수출의날"]]},
+{g:19,t:"⑥ 안보 강화와 3선 개헌",items:[["1968년 북한이 대남 공세로 습격한 곳", "청와대", "", ""], ["북한이 영해 침범을 이유로 나포한 배", "푸에블로호", "", "푸에블로"], ["북한의 도발에 대응해 정부가 만든 것: ___, 교련 과목", "향토 예비군", "", "향토예비군|예비군"], ["고등학교·대학교에 군사 교육 확대를 위해 만든 과목", "교련", "", "교련 과목"], ["대통령의 3선 연임을 허용하는 헌법 개정", "3선 개헌", "", "3선개헌|삼선 개헌"]]},
+{g:20,t:"① 연도 총정리",items:[["닉슨 독트린", "1969년", "", "1969"], ["남북 적십자 회담", "1971년", "", "1971"], ["박정희가 김대중을 근소한 표 차이로 이긴 대통령 선거", "1971년", "", "1971"], ["광주 대단지 사건 (8월 10일)", "1971년", "", "1971"], ["7·4 남북 공동 성명", "1972년", "", "1972"], ["대통령 특별 선언(10월 유신)이 발표된 날", "1972년 10월 17일", "", "1972.10.17|10월 17일|1972년 10월17일|10.17"], ["유신 헌법", "1972년", "", "1972"], ["8·3 조치", "1972년", "", "1972"], ["3선 개헌 헌법", "1969년", "", "1969"], ["새마을 운동 시작", "1970년", "", "1970"], ["제1차 석유 파동", "1973년", "", "1973"], ["제3차 경제 개발 5개년 계획 기간", "1972~1976", "", "1972-1976|1972~76"], ["제4차 경제 개발 5개년 계획 기간", "1977~1981", "", "1977-1981|1977~81"], ["수출 100억 달러를 달성한 해", "1977년", "", "1977"]]},
+{g:20,t:"② 남북 대화와 7·4 남북 공동 성명",items:[["7·4 남북 공동 성명의 통일 3대 원칙: 자주, 평화, ___", "민족 대단결", "", "민족대단결"], ["7·4 남북 공동 성명의 통일 3대 원칙: 자주, ___, 민족 대단결", "평화", "", ""], ["7·4 남북 공동 성명의 통일 3대 원칙: ___, 평화, 민족 대단결", "자주", "", ""], ["7·4 남북 공동 성명의 의의: 남북이 최초로 평화 통일을 ___", "합의", "", ""], ["북한이 주체 사상을 국가의 이념으로 규정한 헌법", "사회주의 헌법", "", "사회주의헌법"], ["북한 사회주의 헌법에 따라 김일성이 취임한 직위", "주석", "", "주석직"]]},
+{g:20,t:"③ 유신 체제의 성립",items:[["1971년 대통령 선거에서 박정희가 근소한 표 차이로 이긴 후보", "김대중", "", ""], ["1971년 국회 의원 선거에서 여당이 확보하지 못한 것", "개헌 정족수", "", "정족수|개헌정족수"], ["정부가 기본권을 제한하고 새 헌법을 준비하며 선포한 것", "국가 비상 사태", "", "국가비상사태|비상 사태"], ["10월 유신은 7·4 남북 공동 성명 ___ 만에 선언", "3개월", "", "세 달|3개월 만"], ["10월 유신으로 헌법 일부 기능을 정지하고 선포한 것", "비상계엄", "", "비상 계엄"], ["대통령 특별 선언 내용: 국회를 ___", "해산", "", ""], ["대통령 특별 선언 내용: 정당 및 정치 활동을 ___", "금함", "", "금지|금지함"], ["헌법을 중단하고 헌법 기능을 대신한 기구", "비상 국무 회의", "", "비상국무회의"], ["비상 국무 회의가 의결해 만든 헌법", "유신 헌법", "", "유신헌법"], ["대통령 특별 선언 때 국회에 투입된 것", "탱크", "", "전차"], ["박정희가 수립한 체제", "유신 독재 체제", "", "유신 체제|유신독재체제|유신 독재"]]},
+{g:20,t:"④ 유신 헌법과 긴급 조치",items:[["대통령 연임 제한이 사라진 헌법", "유신 헌법", "", "유신헌법"], ["유신 헌법에서 대통령을 선출하는 기구", "통일 주체 국민 회의", "", "통일주체국민회의"], ["유신 헌법의 대통령 임기", "6년", "", "6"], ["3선 개헌 헌법의 대통령 임기", "4년", "", "4"], ["3선 개헌 헌법에서 대통령 재임은 ___기로 제한", "3기", "", "3|3기 제한"], ["유신 헌법: 대통령이 추천할 수 있는 국회 의원 비율", "3분의 1", "", "3분의1|1/3|삼분의 일|3분의 일"], ["유신 헌법에서 대통령이 할 수 있게 된, 국회에 대한 조치", "국회 해산", "", "해산|국회해산"], ["대통령이 기본권 제한과 법률 효력 중지를 할 수 있는 권한", "긴급 조치권", "", "긴급조치권|긴급 조치"], ["긴급 조치 제9호가 위반한 원칙", "영장주의", "", "영장 주의"]]},
+{g:20,t:"⑤ 경제 성장과 사회 문제",items:[["8·3 조치: 기업 사채 ___, 사채 이자 감면", "신고", "", ""], ["8·3 조치: 기업 사채 신고, 사채 ___ 감면", "이자", "", ""], ["제3차 경제 개발 5개년 계획에서 추진한 정책", "중화학 공업화 정책", "", "중화학 공업화|중화학공업화"], ["대규모 공업 단지가 형성된 곳: 포항, 울산, ___", "창원", "", ""], ["1973년 일어난 경제 위기", "제1차 석유 파동", "", "1차 석유 파동|석유 파동|제1차 석유파동"], ["1977년 달성한 수출 규모", "100억 달러", "", "100억 불|백억 달러"], ["빈민촌 정리 과정에서 일어난 사건", "광주 대단지 사건", "", "광주대단지 사건|광주 대단지"], ["1970년에 시작된 농촌 근대화 운동", "새마을 운동", "", "새마을운동"]]}
+];
+
+/* ---------- 유틸 ---------- */
+const ALL=[];DATA.forEach((d,s)=>d.items.forEach((r,i)=>ALL.push({id:s+"-"+i,sec:s,q:r[0],a:r[1],n:r[2]||"",alts:(r[3]||"").split("|").filter(Boolean)})));
+const norm=s=>String(s).replace(/[\s·・.,'"‘’“”『』「」()\-~]/g,"").toLowerCase();
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const store={get(){try{return JSON.parse(localStorage.getItem("hk-mine-quiz")||"{}")}catch(e){return {}}},set(v){try{localStorage.setItem("hk-mine-quiz",JSON.stringify(v))}catch(e){}}};
+let prog=Object.assign({known:[],wrong:[]},store.get());
+const save=()=>store.set(prog);
+const isKnown=id=>prog.known.includes(id), isWrong=id=>prog.wrong.includes(id);
+function mark(id,ok){
+  prog.known=prog.known.filter(x=>x!==id);prog.wrong=prog.wrong.filter(x=>x!==id);
+  (ok?prog.known:prog.wrong).push(id);save();
+}
+const $app=document.getElementById("app");
+let S=null, sheet=null;
+
+function blankHTML(q,content,cls){
+  const chip='<span class="blank '+(cls||"")+'">'+content+'</span>';
+  if(q.includes("___"))return esc(q).replace("___",chip);
+  return esc(q)+" → "+chip;
+}
+function toast(m){const t=document.createElement("div");t.className="toast";t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),1800)}
+
+/* ---------- 홈 ---------- */
+function home(){
+  S=null;
+  const total=ALL.length,kn=prog.known.filter(id=>ALL.some(x=>x.id===id)).length,wr=prog.wrong.length;
+  let h='<h1>한국사 암기장</h1><p class="sub">주제16 전후 복구 · 주제17 이승만 정부와 북한 · 주제18 4·19 혁명 · 주제19 박정희 정부 · 주제20 유신 체제</p>';
+  h+='<div class="stats"><div class="stat"><b>'+total+'</b><span>전체 카드</span></div><div class="stat"><b>'+kn+'</b><span>외운 카드</span></div><div class="stat"><b>'+wr+'</b><span>오답 노트</span></div></div>';
+  h+='<div class="cta-row"><button class="btn primary" data-act="test">전체 테스트 20문제</button><button class="btn ghost" data-act="wrong">오답 노트 다시 풀기</button></div>';
+  const GN={16:"전후 복구와 사회 변화",17:"이승만 정부와 북한 체제 (내가 정리한 내용)",18:"4·19 혁명과 장면 내각",19:"5·16 군사 정변과 경제 개발",20:"유신 체제와 경제 성장"};
+  [16,17,18,19,20].forEach(g=>{
+    const gi=ALL.filter(x=>DATA[x.sec].g===g),gk=gi.filter(x=>isKnown(x.id)).length,gp=Math.round(gk/gi.length*100);
+    h+='<p class="sec-title">주제'+g+' · '+GN[g]+'</p>';
+    h+='<button class="deck" data-deck="g'+g+'"><div class="row"><span class="t">주제'+g+' 전체</span><span class="c">'+gk+' / '+gi.length+'</span></div><div class="bar'+(gp===100?" ok":"")+'"><i style="width:'+gp+'%"></i></div></button>';
+    DATA.forEach((d,s)=>{
+      if(d.g!==g)return;
+      const n=d.items.length,k=ALL.filter(x=>x.sec===s&&isKnown(x.id)).length,pct=Math.round(k/n*100);
+      h+='<button class="deck" data-deck="'+s+'"><div class="row"><span class="t">'+esc(d.t)+'</span><span class="c">'+k+' / '+n+'</span></div><div class="bar'+(pct===100?" ok":"")+'"><i style="width:'+pct+'%"></i></div></button>';
+    });
+  });
+  h+='<p class="sec-title">모두 합쳐서</p><button class="deck" data-deck="all"><div class="row"><span class="t">전체 한 번에</span><span class="c">'+total+'개</span></div></button>';
+  h+='<button class="reset" data-act="reset">학습 기록 초기화</button>';
+  $app.innerHTML=h;
+  if(sheet)openSheet(sheet);
+}
+
+function openSheet(key){
+  sheet=key;
+  const isG=typeof key==="string"&&key[0]==="g",gn=isG?+key.slice(1):0;
+  const title=key==="all"?"전체":isG?"주제"+gn+" 전체":DATA[key].t;
+  const cnt=key==="all"?ALL.length:isG?ALL.filter(x=>DATA[x.sec].g===gn).length:DATA[key].items.length;
+  const o=document.createElement("div");o.className="overlay";o.id="sheet";
+  o.innerHTML='<div class="sheet" role="dialog" aria-label="학습 방식 선택"><h2>'+esc(title)+'</h2><p>'+cnt+'개 카드 · 학습 방식을 고르세요</p>'+
+  '<button class="mode" data-mode="card"><span class="ic">🃏</span><span><b>카드 학습</b><small>카드를 뒤집고 외웠는지 스스로 체크</small></span></button>'+
+  '<button class="mode" data-mode="choice"><span class="ic">✅</span><span><b>4지선다</b><small>보기 4개 중 정답 고르기</small></span></button>'+
+  '<button class="mode" data-mode="type"><span class="ic">⌨️</span><span><b>빈칸 쓰기</b><small>정답을 직접 입력</small></span></button>'+
+  '<button class="mode" data-mode="test"><span class="ic">📝</span><span><b>테스트</b><small>4지선다 + 빈칸 쓰기 섞어서 최대 20문제</small></span></button></div>';
+  o.addEventListener("click",e=>{if(e.target===o){closeSheet()}});
+  document.body.appendChild(o);
+}
+function closeSheet(){sheet=null;const o=document.getElementById("sheet");if(o)o.remove()}
+
+/* ---------- 세션 ---------- */
+function start(deck,mode){
+  closeSheet();
+  let pool=deck==="all"?ALL.slice():deck==="wrong"?ALL.filter(x=>isWrong(x.id)):String(deck)[0]==="g"?ALL.filter(x=>DATA[x.sec].g===+String(deck).slice(1)):ALL.filter(x=>x.sec===+deck);
+  if(!pool.length){toast("풀 문제가 없어요");return}
+  shuffle(pool);
+  let qs;
+  if(mode==="test"){pool=pool.slice(0,20);qs=pool.map((it,i)=>({it,type:i%2?"type":"choice"}))}
+  else qs=pool.map(it=>({it,type:mode}));
+  S={deck,mode,qs,i:0,res:[],state:"ask",flip:false,hint:false,opts:null,pick:null,typed:"",ok:null};
+  render();
+}
+
+function makeOpts(it){
+  const na=norm(it.a);
+  let same=shuffle(ALL.filter(x=>x.id!==it.id&&x.sec===it.sec&&norm(x.a)!==na));
+  let other=ALL.filter(x=>x.id!==it.id&&x.sec!==it.sec&&norm(x.a)!==na).sort((a,b)=>Math.abs(a.a.length-it.a.length)-Math.abs(b.a.length-it.a.length)+(Math.random()-.5)*4);
+  const seen=new Set([na]),out=[];
+  for(const x of same.concat(other)){const k=norm(x.a);if(!seen.has(k)){seen.add(k);out.push(x.a)}if(out.length===3)break}
+  return shuffle(out.concat([it.a]));
+}
+
+function topbar(){
+  const n=S.qs.length,pct=Math.round(S.i/n*100);
+  return '<div class="top"><button class="x" data-act="quit" aria-label="그만하기">✕</button><div class="bar"><i style="width:'+pct+'%"></i></div><div class="n">'+(Math.min(S.i+1,n))+' / '+n+'</div></div>';
+}
+
+function render(){
+  if(S.i>=S.qs.length){return results()}
+  const cur=S.qs[S.i],it=cur.it;
+  const secName="주제"+DATA[it.sec].g+" · "+DATA[it.sec].t;
+  let h=topbar();
+  if(cur.type==="card"){
+    h+='<div class="qcard flip" data-act="flip"><span class="tag">'+esc(secName)+'</span><div class="q">'+blankHTML(it.q,S.flip?esc(it.a):"?",S.flip?"shown":"")+'</div>'+(S.flip&&it.n?'<div class="note">'+esc(it.n)+'</div>':'')+(!S.flip?'<div class="note">카드를 눌러 정답 확인</div>':'')+'</div>';
+    h+=S.flip?'<div class="actions"><button class="btn bad" data-act="no">다시 볼래요</button><button class="btn ok" data-act="yes">외웠어요</button></div>':'<div class="actions"><button class="btn primary" data-act="flip">정답 보기</button></div>';
+  }else if(cur.type==="choice"){
+    if(!S.opts)S.opts=makeOpts(it);
+    const done=S.state==="done";
+    h+='<div class="qcard"><span class="tag">'+esc(secName)+'</span><div class="q">'+blankHTML(it.q,done?esc(it.a):"?",done?(S.ok?"ok":"bad"):"")+'</div></div><div class="opts">';
+    S.opts.forEach((o,k)=>{
+      let c="opt";if(done){if(o===it.a)c+=" right";else if(o===S.pick)c+=" wrong"}
+      h+='<button class="'+c+'" data-opt="'+k+'"'+(done?" disabled":"")+'><span class="k">'+(k+1)+'</span>'+esc(o)+'</button>';
+    });
+    h+='</div>';
+    if(done)h+=feedback(it)+'<div class="actions"><button class="btn primary" data-act="next">다음</button></div>';
+  }else{
+    const done=S.state==="done";
+    h+='<div class="qcard"><span class="tag">'+esc(secName)+'</span><div class="q">'+blankHTML(it.q,done?esc(it.a):"?",done?(S.ok?"ok":"bad"):"")+'</div>'+(S.hint&&!done?'<div class="hint">'+it.a.split("").map(ch=>ch===" "?"　":"○").join("")+' ('+norm(it.a).length+'글자)</div>':'')+'</div>';
+    h+='<input class="inp'+(done?(S.ok?" ok":" bad"):"")+'" id="inp" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="정답 입력" value="'+esc(S.typed)+'"'+(done?" readonly":"")+'>';
+    if(done)h+=feedback(it)+'<div class="actions"><button class="btn primary" data-act="next">다음</button></div>';
+    else h+='<div class="actions"><button class="btn primary" data-act="check">확인</button></div><button class="link" data-act="hint">글자 수 힌트</button><button class="link" data-act="skip">모르겠어요</button>';
+  }
+  $app.innerHTML=h;
+  if(cur.type==="type"&&S.state==="ask"){const i=document.getElementById("inp");if(i)setTimeout(()=>i.focus(),30)}
+}
+function feedback(it){
+  return S.ok?'<div class="fb ok"><b>정답이에요!</b>'+(it.n?'<span class="ans" style="font-weight:600;color:var(--muted)">'+esc(it.n)+'</span>':'')+'</div>'
+  :'<div class="fb bad"><b>아쉬워요. 정답은</b><span class="ans">'+esc(it.a)+'</span>'+(it.n?'<span class="ans" style="font-weight:600;color:var(--muted)">'+esc(it.n)+'</span>':'')+'</div>';
+}
+
+function record(ok){
+  const cur=S.qs[S.i];S.res.push({it:cur.it,ok});mark(cur.it.id,ok);
+}
+function next(){S.i++;S.state="ask";S.flip=false;S.hint=false;S.opts=null;S.pick=null;S.typed="";S.ok=null;render();window.scrollTo(0,0)}
+function pickOpt(k){
+  if(S.state!=="ask")return;const it=S.qs[S.i].it;S.pick=S.opts[k];S.ok=S.pick===it.a;S.state="done";record(S.ok);render();
+  if(S.ok){const idx=S.i,cur=S;setTimeout(()=>{if(S===cur&&S.i===idx&&S.state==="done")next()},350)}
+}
+function check(skip){
+  if(S.state!=="ask")return;const it=S.qs[S.i].it;
+  const inp=document.getElementById("inp");S.typed=skip?"":(inp?inp.value:"");
+  if(!skip&&!norm(S.typed)){toast("정답을 입력해 주세요");return}
+  const targets=[it.a].concat(it.alts).map(norm);
+  S.ok=!skip&&targets.includes(norm(S.typed));S.state="done";record(S.ok);render();
+}
+
+function results(){
+  const n=S.res.length,ok=S.res.filter(r=>r.ok).length,wr=S.res.filter(r=>!r.ok);
+  const pct=n?Math.round(ok/n*100):0;
+  const msg=pct===100?"만점이에요!":pct>=80?"거의 다 외웠어요":pct>=50?"절반은 넘었어요. 한 번 더!":"괜찮아요, 틀린 것부터 다시 봐요";
+  let h='<div class="res"><div class="score">'+ok+'<small> / '+n+'</small></div><p class="rmsg">'+msg+'</p></div>';
+  if(wr.length){
+    h+='<p class="sec-title">틀린 문제 '+wr.length+'개</p><div class="wlist">'+wr.map(r=>'<div>'+esc(r.it.q)+'<br><b>'+esc(r.it.a)+'</b></div>').join("")+'</div>';
+  }
+  h+='<div class="stack">';
+  if(wr.length)h+='<button class="btn primary" data-act="retry">틀린 것만 다시 풀기</button>';
+  h+='<button class="btn ghost" data-act="again">같은 방식으로 다시 하기</button><button class="btn ghost" data-act="home">홈으로</button></div>';
+  $app.innerHTML=h;window.scrollTo(0,0);
+}
+function retry(){
+  const wr=S.res.filter(r=>!r.ok).map(r=>r.it);
+  const mode=S.mode==="test"?"choice":S.mode;
+  S={deck:S.deck,mode:S.mode,qs:shuffle(wr).map(it=>({it,type:mode})),i:0,res:[],state:"ask",flip:false,hint:false,opts:null,pick:null,typed:"",ok:null};
+  render();
+}
+
+/* ---------- 이벤트 ---------- */
+document.addEventListener("click",e=>{
+  const sheetBtn=e.target.closest("[data-mode]");
+  if(sheetBtn){const key=sheet;start(key==="all"?"all":key,sheetBtn.dataset.mode);return}
+  const deck=e.target.closest("[data-deck]");
+  if(deck&&!S){{const v=deck.dataset.deck;openSheet(isNaN(+v)?v:+v)};return}
+  const opt=e.target.closest("[data-opt]");
+  if(opt){pickOpt(+opt.dataset.opt);return}
+  const a=e.target.closest("[data-act]");if(!a)return;
+  const act=a.dataset.act;
+  if(act==="test")start("all","test");
+  else if(act==="wrong")start("wrong","choice");
+  else if(act==="reset"){if(confirm("학습 기록을 모두 지울까요?")){prog={known:[],wrong:[]};save();home()}}
+  else if(act==="quit"){if(!S.res.length||confirm("학습을 그만할까요? 지금까지의 기록은 저장돼요.")){home()}}
+  else if(act==="flip"){if(S&&!S.flip){S.flip=true;render()}}
+  else if(act==="yes"){record(true);next()}
+  else if(act==="no"){record(false);next()}
+  else if(act==="next")next();
+  else if(act==="check")check(false);
+  else if(act==="skip")check(true);
+  else if(act==="hint"){S.typed=(document.getElementById("inp")||{}).value||"";S.hint=true;render();const i=document.getElementById("inp");if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length)}}
+  else if(act==="retry")retry();
+  else if(act==="again"){const d=S.deck,m=S.mode;start(d,m)}
+  else if(act==="home")home();
+});
+document.addEventListener("keydown",e=>{
+  if(!S||S.i>=S.qs.length)return;
+  const cur=S.qs[S.i];
+  if(e.key==="Enter"){
+    e.preventDefault();
+    if(cur.type==="type"){S.state==="ask"?check(false):next()}
+    else if(cur.type==="choice"&&S.state==="done")next();
+    else if(cur.type==="card"){if(!S.flip){S.flip=true;render()}}
+  }else if(cur.type==="choice"&&S.state==="done"&&e.key==="3"){next()}
+  else if(cur.type==="choice"&&S.state==="ask"&&/^[1-4]$/.test(e.key)){pickOpt(+e.key-1)}
+  else if(cur.type==="card"&&e.key===" "&&document.activeElement.tagName!=="BUTTON"){e.preventDefault();if(!S.flip){S.flip=true;render()}}
+  else if(cur.type==="card"&&S.flip){if(e.key==="ArrowRight"){record(true);next()}else if(e.key==="ArrowLeft"){record(false);next()}}
+});
+home();
+</script>
+</body>
+</html>
